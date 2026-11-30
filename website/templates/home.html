@@ -1,0 +1,314 @@
+{{! layout: base.html }}
+<section class="hero">
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow">Static site generator · C++20</p>
+      <h1>Build a whole site with <span class="accent">one executable</span>.</h1>
+      <p class="lead">Statigen turns Markdown and HTML templates into a finished
+        website — with syntax highlighting, themes, tags, pagination, feeds and a
+        live-reloading server built in. No runtime to install, no dependencies to
+        audit, no plugins to keep track of.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#download">Download</a>
+        <a class="btn btn-ghost" href="#quickstart">Quick start</a>
+      </div>
+      <ul class="hero-facts">
+        <li><strong>0</strong><span>third-party libraries</span></li>
+        <li><strong>14</strong><span>languages highlighted</span></li>
+        <li><strong>~4 MB</strong><span>static binary</span></li>
+      </ul>
+    </div>
+
+    <div class="hero-visual" aria-hidden="true">
+      <div class="terminal">
+        <div class="terminal-bar"><span></span><span></span><span></span><em>bash</em></div>
+        <pre><code><span class="prompt">$</span> statigen init my-site
+created 14 files in my-site
+
+<span class="prompt">$</span> statigen serve -s my-site
+My Site -&gt; my-site/build
+served  http://127.0.0.1:4000
+watching content, templates, static
+
+<span class="prompt">$</span> statigen build -s my-site --minify
+<span class="ok">done</span>  6 pages, 2 sections, 5 tags, 3 assets
+      23 files written  0.06s</code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="overview" class="section">
+  <div class="wrap narrow prose">
+    <p class="eyebrow">Overview</p>
+    <h2>Everything a small site needs, and nothing it doesn't.</h2>
+    {{{ page.content }}}
+    <div class="pillars">
+      <div><h3>One process</h3><p>Parsing, rendering, highlighting and writing happen in the same program. There is no build pipeline to orchestrate and nothing to start in the background.</p></div>
+      <div><h3>Plain output</h3><p>HTML, CSS, XML and static files. That is the whole contract — host it anywhere, including a folder on a USB stick.</p></div>
+      <div><h3>Predictable builds</h3><p>Content is ordered deterministically and files are only rewritten when their bytes change, so diffs and caches stay meaningful.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="features" class="section alt">
+  <div class="wrap">
+    <p class="eyebrow">Features</p>
+    <h2>Built in, not bolted on</h2>
+    <p class="section-lead">Each of these is compiled into the executable. There is no configuration file for the feature itself, no plugin to fetch and no version to pin.</p>
+    <div class="grid cards">
+      <article class="card">
+        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M9 4 7 20M17 4l-2 16M4 9h16M3 15h16"/></svg></span>
+        <h3>Markdown, fully equipped</h3>
+        <p>Tables with alignment, footnotes, task lists, reference links, fenced code, nested lists, smart typography, emoji shortcodes and heading anchors — plus a table of contents, excerpts, word counts and reading times.</p>
+      </article>
+      <article class="card">
+        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M9 4H8a2 2 0 0 0-2 2v3a2 2 0 0 1-2 2 2 2 0 0 1 2 2v3a2 2 0 0 0 2 2h1M15 4h1a2 2 0 0 1 2 2v3a2 2 0 0 0 2 2 2 2 0 0 0-2 2v3a2 2 0 0 1-2 2h-1"/></svg></span>
+        <h3>Templates without a runtime</h3>
+        <p>Mustache-style variables, sections, inverted sections and partials, with layout inheritance and chains, more than two dozen filters, and auto-escaping that you can opt out of on purpose.</p>
+      </article>
+      <article class="card">
+        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m9 6-6 6 6 6M15 6l6 6-6 6"/></svg></span>
+        <h3>Syntax highlighting included</h3>
+        <p>C/C++, JavaScript and TypeScript, Python, Rust, Go, Java, C#, PHP, Shell, HTML/XML, CSS, JSON, SQL and YAML, highlighted by a tokenizer compiled into the binary.</p>
+      </article>
+      <article class="card">
+        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16M4 12h10M4 17h7"/></svg></span>
+        <h3>Sections, tags, pagination</h3>
+        <p>Folders become sections with their own listing pages, <code>_index.md</code> sets a section's metadata, and tags, pagination, drafts, pretty URLs and per-page permalinks all work without configuration.</p>
+      </article>
+      <article class="card">
+        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><circle cx="9" cy="9.5" r="1" fill="currentColor" stroke="none"/><circle cx="14.5" cy="9" r="1" fill="currentColor" stroke="none"/><circle cx="10" cy="14.5" r="1" fill="currentColor" stroke="none"/></svg></span>
+        <h3>Themes in one flag</h3>
+        <p>Twelve styles and eight backdrops, each with a light and a dark palette, compiled into a single <code>theme.css</code> for the build. Point <code>--style</code> at a name and every page follows.</p>
+      </article>
+      <article class="card">
+        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v5h-5"/></svg></span>
+        <h3>One process to preview</h3>
+        <p>A single-threaded development server with a file watcher, automatic rebuilds, live reload, port retry and internal link checking that can fail a build before it ships.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="themes" class="section">
+  <div class="wrap">
+    <p class="eyebrow">Themes</p>
+    <h2>Twelve styles, eight backdrops, one flag</h2>
+    <p class="section-lead">A style sets the palette, typography, corner radius and content width; a pattern adds a backdrop texture. Both are ordinary keys in <code>statigen.toml</code>, both can be overridden per build, and both follow the reader's light or dark preference. Each pair below shows a style's palette beside the paper-page margin that style produces. Click a pair to try the palette on this page.</p>
+
+    <ul class="palette">
+      <li data-style="default" role="button" tabindex="0" aria-pressed="false">
+        <span class="pair"><span class="chip" style="background:#ffffff;border-color:#e6e8ec"><i style="background:#2563eb"></i><b style="background:#16181d"></b><b style="background:#5d6472"></b></span><span class="margin-chip" style="border-color:#e6e8ec;--margin-accent:#2563eb" aria-hidden="true"></span></span>
+        Default
+      </li>
+      <li data-style="corporate" role="button" tabindex="0" aria-pressed="false">
+        <span class="pair"><span class="chip" style="background:#f6f8fb;border-color:#dde5ee"><i style="background:#1557c0"></i><b style="background:#0d1b2a"></b><b style="background:#5a6b80"></b></span><span class="margin-chip" style="border-color:#dde5ee;--margin-accent:#1557c0" aria-hidden="true"></span></span>
+        Corporate
+      </li>
+      <li data-style="business" role="button" tabindex="0" aria-pressed="false">
+        <span class="pair"><span class="chip" style="background:#faf9f6;border-color:#e5e2da"><i style="background:#0f766e"></i><b style="background:#1b1b1b"></b><b style="background:#5f6368"></b></span><span class="margin-chip" style="border-color:#e5e2da;--margin-accent:#0f766e" aria-hidden="true"></span></span>
+        Business
+      </li>
+      <li data-style="enterprise" role="button" tabindex="0" aria-pressed="false">
+        <span class="pair"><span class="chip" style="background:#ffffff;border-color:#dfe5ec"><i style="background:#0f4c81"></i><b style="background:#0b0f14"></b><b style="background:#4b5563"></b></span><span class="margin-chip" style="border-color:#dfe5ec;--margin-accent:#0f4c81" aria-hidden="true"></span></span>
+        Enterprise
+      </li>
+      <li data-style="professional" role="button" tabindex="0" aria-pressed="false">
+        <span class="pair"><span class="chip" style="background:#fdfdfc;border-color:#e7e5e4"><i style="background:#1f6feb"></i><b style="background:#141414"></b><b style="background:#57534e"></b></span><span class="margin-chip" style="border-color:#e7e5e4;--margin-accent:#1f6feb" aria-hidden="true"></span></span>
+        Professional
+      </li>
+      <li data-style="personal" role="button" tabindex="0" aria-pressed="false">
+        <span class="pair"><span class="chip" style="background:#fdf9f3;border-color:#ece2d3"><i style="background:#c2410c"></i><b style="background:#2b2118"></b><b style="background:#7a6a58"></b></span><span class="margin-chip" style="border-color:#ece2d3;--margin-accent:#c2410c" aria-hidden="true"></span></span>
+        Personal
+      </li>
+      <li data-style="hobby" role="button" tabindex="0" aria-pressed="false">
+        <span class="pair"><span class="chip" style="background:#fffdfa;border-color:#f2e7dd"><i style="background:#db2777"></i><b style="background:#221a14"></b><b style="background:#7c6a5b"></b></span><span class="margin-chip" style="border-color:#f2e7dd;--margin-accent:#db2777" aria-hidden="true"></span></span>
+        Hobby
+      </li>
+      <li data-style="intimate" role="button" tabindex="0" aria-pressed="false">
+        <span class="pair"><span class="chip" style="background:#fbf6f7;border-color:#ecdde2"><i style="background:#a3547a"></i><b style="background:#241a1f"></b><b style="background:#7a6470"></b></span><span class="margin-chip" style="border-color:#ecdde2;--margin-accent:#a3547a" aria-hidden="true"></span></span>
+        Intimate
+      </li>
+      <li data-style="romance" role="button" tabindex="0" aria-pressed="false">
+        <span class="pair"><span class="chip" style="background:#fff7f8;border-color:#f4dfe4"><i style="background:#e11d48"></i><b style="background:#22151a"></b><b style="background:#796069"></b></span><span class="margin-chip" style="border-color:#f4dfe4;--margin-accent:#e11d48" aria-hidden="true"></span></span>
+        Romance
+      </li>
+      <li data-style="love" role="button" tabindex="0" aria-pressed="false">
+        <span class="pair"><span class="chip" style="background:#fffafa;border-color:#f2dde1"><i style="background:#be123c"></i><b style="background:#200f14"></b><b style="background:#7a5c66"></b></span><span class="margin-chip" style="border-color:#f2dde1;--margin-accent:#be123c" aria-hidden="true"></span></span>
+        Love
+      </li>
+      <li data-style="spiritual" role="button" tabindex="0" aria-pressed="false">
+        <span class="pair"><span class="chip" style="background:#f7f8f3;border-color:#e3e7dc"><i style="background:#5f8068"></i><b style="background:#20241d"></b><b style="background:#6b7263"></b></span><span class="margin-chip" style="border-color:#e3e7dc;--margin-accent:#5f8068" aria-hidden="true"></span></span>
+        Spiritual
+      </li>
+      <li data-style="religious" role="button" tabindex="0" aria-pressed="false">
+        <span class="pair"><span class="chip" style="background:#fbf8f1;border-color:#e8e0cf"><i style="background:#8a3d1a"></i><b style="background:#1f1a13"></b><b style="background:#6f6350"></b></span><span class="margin-chip" style="border-color:#e8e0cf;--margin-accent:#8a3d1a" aria-hidden="true"></span></span>
+        Religious
+      </li>
+    </ul>
+
+    <p class="palette-note">The preview is kept in this page's URL, so it can be shared. <button type="button" class="palette-reset" id="palette-reset">Reset to the site's palette</button></p>
+
+    <div class="paper-slider">
+      <div class="paper-slider-body">
+        <label for="paper-grid">Paper grid <span class="paper-grid-value" id="paper-grid-value">24 px</span></label>
+        <input id="paper-grid" type="range" min="8" max="64" step="2" value="24" aria-describedby="paper-grid-help">
+        <p id="paper-grid-help">The grid sample and the margin miniatures above use this square size, from fine technical paper to wide squared stock. The heavier rule stays on every fifth line.</p>
+      </div>
+      <div class="grid-sample" aria-hidden="true"></div>
+    </div>
+    <script src="/paper-grid.js" defer></script>
+
+    <div class="split">
+      <div>
+        <h3>Patterns</h3>
+        <p class="muted">Click a card to preview that backdrop on this page. Paper is squared graph paper: a heavier rule every fifth line, a margin rule that follows the style's accent, and a square size set by <code>paper_grid</code> — from fine technical paper to wide squared stock. Composition is college-ruled notebook paper with a classic red margin.</p>
+        <div class="pattern-gallery" role="group" aria-label="Preview a backdrop on this page">
+          <button class="pattern-card" type="button" data-pattern="none" aria-pressed="true"><span class="pattern-swatch" data-swatch="none" aria-hidden="true"></span>None</button>
+          <button class="pattern-card" type="button" data-pattern="grid" aria-pressed="false"><span class="pattern-swatch" data-swatch="grid" aria-hidden="true"></span>Grid</button>
+          <button class="pattern-card" type="button" data-pattern="paper" aria-pressed="false"><span class="pattern-swatch" data-swatch="paper" aria-hidden="true"></span>Paper</button>
+          <button class="pattern-card" type="button" data-pattern="composition" aria-pressed="false"><span class="pattern-swatch" data-swatch="composition" aria-hidden="true"></span>Composition</button>
+          <button class="pattern-card" type="button" data-pattern="dots" aria-pressed="false"><span class="pattern-swatch" data-swatch="dots" aria-hidden="true"></span>Dots</button>
+          <button class="pattern-card" type="button" data-pattern="diagonal" aria-pressed="false"><span class="pattern-swatch" data-swatch="diagonal" aria-hidden="true"></span>Diagonal</button>
+          <button class="pattern-card" type="button" data-pattern="crosshatch" aria-pressed="false"><span class="pattern-swatch" data-swatch="crosshatch" aria-hidden="true"></span>Crosshatch</button>
+          <button class="pattern-card" type="button" data-pattern="waves" aria-pressed="false"><span class="pattern-swatch" data-swatch="waves" aria-hidden="true"></span>Waves</button>
+        </div>
+        <p class="pattern-note">The preview lasts for this browser session. <button type="button" class="pattern-reset" id="pattern-reset">Reset to the site's backdrop</button></p>
+        <pre class="snippet"><code>statigen --list-styles
+statigen build --style <span id="build-style-command">corporate</span> --pattern <span id="build-pattern-command">none</span> --paper-grid <span id="paper-grid-command">24</span></code></pre>
+      </div>
+      <div>
+        <h3>In the site</h3>
+        <pre class="snippet"><code>[build]
+style = "<span id="toml-style-command">corporate</span>"
+pattern = "<span id="toml-pattern-command">none</span>"</code></pre>
+        <p class="muted">Or choose from the dropdowns in Studio, which preview every palette and texture before you commit to one.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="download" class="section alt">
+  <div class="wrap">
+    <p class="eyebrow">Download</p>
+    <h2>Small enough to copy, complete enough to ship</h2>
+    <p class="section-lead">Release archives are published on the project's GitHub releases page. Nothing is installed, nothing is registered, and no environment variable has to point anywhere.</p>
+    <div class="grid downloads">
+      <article class="card">
+        <h3>Windows x64</h3>
+        <p class="muted">Both executables: the command line tool and Statigen Studio, the native Windows front end.</p>
+        <ul class="ticks">
+          <li><code>statigen.exe</code> — build, serve, init, studio</li>
+          <li><code>statigen-studio.exe</code> — one-window front end</li>
+          <li>Static: no runtime, no DLLs to copy</li>
+        </ul>
+        <a class="btn btn-primary" href="https://github.com/Zanphar/statigen/releases">Release archive</a>
+      </article>
+      <article class="card">
+        <h3>Linux &amp; macOS</h3>
+        <p class="muted">The command line tool, built as a single static binary for x86-64.</p>
+        <ul class="ticks">
+          <li>Statigen Studio is Windows-only</li>
+          <li>Build it with <code>./build.sh</code></li>
+          <li><code>--style</code>, themes and feeds behave identically</li>
+        </ul>
+        <a class="btn btn-ghost" href="#quickstart">Build from source</a>
+      </article>
+      <article class="card">
+        <h3>From source</h3>
+        <p class="muted">A C++20 compiler is the only requirement. CMake is optional.</p>
+        <pre class="snippet tight"><code>git clone https://github.com/Zanphar/statigen
+cd statigen
+./build.sh --all
+ctest --test-dir build</code></pre>
+        <a class="btn btn-ghost" href="https://github.com/Zanphar/statigen">View the repository</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="quickstart" class="section">
+  <div class="wrap narrow">
+    <p class="eyebrow">Quick start</p>
+    <h2>Three commands to a published site</h2>
+    <ol class="steps">
+      <li>
+        <div>
+          <h3>Scaffold</h3>
+          <p>Writes configuration, three pages, layouts, partials, a stylesheet and a feed — a site that already builds.</p>
+        </div>
+        <pre class="snippet"><code>statigen init my-site</code></pre>
+      </li>
+      <li>
+        <div>
+          <h3>Preview</h3>
+          <p>Builds the site, serves it on loopback and reloads the browser whenever a file changes. Ports are retried if 4000 is busy.</p>
+        </div>
+        <pre class="snippet"><code>statigen serve -s my-site</code></pre>
+      </li>
+      <li>
+        <div>
+          <h3>Build</h3>
+          <p>Writes the finished site to <code>my-site/build</code>. Add <code>--minify</code> for a compact release, <code>--check-links</code> to fail on broken internal links, or <code>--drafts</code> to publish drafts.</p>
+        </div>
+        <div class="command">
+          <pre class="snippet"><code>statigen build -s my-site --minify --check-links</code></pre>
+          <button class="copy-command" type="button"
+                  data-copy="statigen build -s my-site --minify --check-links"
+                  aria-label="Copy build command" aria-live="polite">Copy</button>
+        </div>
+      </li>
+    </ol>
+    <p class="note">Building a folder with no <code>statigen.toml</code> creates the starter files it is missing and carries on, so an empty directory is a working site after one command.</p>
+  </div>
+</section>
+
+<section id="cli" class="section alt">
+  <div class="wrap">
+    <p class="eyebrow">Reference</p>
+    <h2>Command line</h2>
+    <div class="split wide">
+      <table class="table">
+        <caption>Commands</caption>
+        <tr><td><code>statigen build</code></td><td>Build the site into the output directory.</td></tr>
+        <tr><td><code>statigen serve</code></td><td>Build, serve locally, rebuild on change.</td></tr>
+        <tr><td><code>statigen init</code></td><td>Scaffold a new site.</td></tr>
+        <tr><td><code>statigen studio</code></td><td>Launch the graphical front end.</td></tr>
+      </table>
+      <table class="table">
+        <caption>Options</caption>
+        <tr><td><code>--source</code>, <code>--output</code></td><td>Site root and output override.</td></tr>
+        <tr><td><code>--drafts</code>, <code>--minify</code></td><td>Include drafts; minify HTML.</td></tr>
+        <tr><td><code>--check-links</code></td><td>Fail the build on broken internal links.</td></tr>
+        <tr><td><code>--style</code>, <code>--pattern</code></td><td>Theme for this build.</td></tr>
+        <tr><td><code>--port</code>, <code>--host</code></td><td>Development server binding.</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="requirements" class="section">
+  <div class="wrap">
+    <p class="eyebrow">Requirements</p>
+    <h2>What you need to run it</h2>
+    <div class="table-scroll">
+      <table class="table req">
+        <thead>
+          <tr><th scope="col"></th><th scope="col">Command line</th><th scope="col">Statigen Studio</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Operating system</th><td>Windows 10 or newer, Linux or macOS</td><td>Windows 10 or 11</td></tr>
+          <tr><th scope="row">Architecture</th><td>x86-64</td><td>x86-64</td></tr>
+          <tr><th scope="row">Runtime</th><td>None — statically linked</td><td>Windows system libraries (Win32, GDI+)</td></tr>
+          <tr><th scope="row">Building from source</th><td>C++20 compiler: MSVC 19.3+, GCC 12+ or Clang 15+</td><td>Same, plus the Windows SDK</td></tr>
+          <tr><th scope="row">Build tooling</th><td>CMake 3.16+ optional; the shell scripts call the compiler directly</td><td>Same</td></tr>
+          <tr><th scope="row">Disk</th><td>About 5 MB: a 4.4 MB binary plus the documentation</td><td>About 10 MB for both executables</td></tr>
+          <tr><th scope="row">Memory</th><td>64 MB free is ample for a small site</td><td>128 MB free</td></tr>
+          <tr><th scope="row">Permissions</th><td>Read the site folder, write the output folder; the dev server binds loopback unless told otherwise</td><td>Same; settings live in <code>%APPDATA%\Statigen</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">No package manager, no installer and no system-wide configuration: delete the executables and nothing is left behind.</p>
+  </div>
+</section>

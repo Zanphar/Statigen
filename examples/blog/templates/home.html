@@ -1,0 +1,22 @@
+{{! layout: base.html }}
+<section class="hero">
+  <h1>{{ page.title }}</h1>
+  {{{ page.content }}}
+</section>
+
+<section>
+  <h2>Latest posts</h2>
+  <ul class="post-list">
+  {{#posts}}
+    <li>
+      <a href="{{ url }}">{{ title }}</a>
+      <div class="meta">
+        {{#date_display}}<time datetime="{{ date }}">{{ date_display }}</time>{{/date_display}}
+        {{#reading_time}}<span>&middot; {{ reading_time }} min read</span>{{/reading_time}}
+      </div>
+      {{#excerpt}}<p>{{ excerpt }}</p>{{/excerpt}}
+    </li>
+  {{/posts}}
+  </ul>
+  {{^posts}}<p class="lead">No posts yet.</p>{{/posts}}
+</section>

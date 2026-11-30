@@ -1,0 +1,26 @@
+{{! layout: base.html }}
+<h1>{{ page.title }}</h1>
+{{#page.description}}<p class="lead">{{ page.description }}</p>{{/page.description}}
+
+<ul class="post-list">
+{{#pages}}
+  <li>
+    <a href="{{ url }}">{{ title }}</a>
+    <div class="meta">
+      {{#date_display}}<time datetime="{{ date }}">{{ date_display }}</time>{{/date_display}}
+      {{#reading_time}}<span>&middot; {{ reading_time }} min read</span>{{/reading_time}}
+      {{#tags}}<span>&middot; {{ name }}</span>{{/tags}}
+    </div>
+    {{#excerpt}}<p>{{ excerpt }}</p>{{/excerpt}}
+  </li>
+{{/pages}}
+</ul>
+{{^pages}}<p class="lead">Nothing here yet.</p>{{/pages}}
+
+{{#paginator}}
+<nav class="post-nav paginator">
+  <span>{{#prev_url}}<a href="{{ prev_url }}">&larr; Newer</a>{{/prev_url}}</span>
+  <span>Page {{ page_number }} of {{ total_pages }}</span>
+  <span>{{#next_url}}<a href="{{ next_url }}">Older &rarr;</a>{{/next_url}}</span>
+</nav>
+{{/paginator}}

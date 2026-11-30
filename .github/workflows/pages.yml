@@ -1,0 +1,110 @@
+name: Publish website
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "website/**"
+      - "src/**"
+      - "build.sh"
+      - "README.md"
+      - "CHANGES.md"
+      - "LICENSE.md"
+      - "bin/README.md"
+      - "bin/CHANGES.md"
+      - "bin/LICENSE.md"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build the site
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      # build.sh refreshes the bin/ copies from the root documents, so this
+      # check has to run first; afterwards the two sides always match.
+      - name: Compare the root documents with their bin copies
+        run: |
+          status=0
+          for doc in README.md CHANGES.md LICENSE.md; do
+            if cmp -s "$doc" "bin/$doc"; then
+              echo "ok: $doc"
+              continue
+            fi
+            echo "::error file=bin/$doc,line=1::$doc and bin/$doc differ. Run ./build.sh (or ./build.bat) to refresh the shipped copy."
+            diff -u "$doc" "bin/$doc" | head -40 || true
+            status=1
+          done
+          exit "$status"
+
+      - name: Build Statigen
+        run: ./build.sh
+
+      - name: Build the website
+        run: ./bin/statigen.exe build -s website --check-links
+
+      - name: Read the Pages address
+        id: pages
+        uses: actions/configure-pages@v5
+
+      # A project site is served from /<repository>/, so root-relative links
+      # ("/style.css", "/theme.css", "/docs/") need that prefix. The prefix comes
+      # from Pages, so the workflow stays correct for forks, renamed repositories
+      # and sites served from the domain root.
+      - name: Prefix root-relative URLs
+        env:
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+        run: |
+          if [ -z "$BASE_PATH" ] || [ "$BASE_PATH" = "/" ]; then
+            echo "Served from the domain root; nothing to prefix."
+            exit 0
+          fi
+          echo "Prefixing root-relative URLs with $BASE_PATH/"
+          find website/build -name '*.html' -print0 |
+            xargs -0 sed -i \
+              -e "s#href=\"/#href=\"${BASE_PATH}/#g" \
+              -e "s#src=\"/#src=\"${BASE_PATH}/#g"
+
+      - name: Check that no root-relative URLs remain
+        env:
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+        run: |
+          if [ -z "$BASE_PATH" ] || [ "$BASE_PATH" = "/" ]; then
+            exit 0
+          fi
+          remaining=$(grep -rhoE '(href|src)="/[^"]*"' website/build --include='*.html' |
+                      grep -vF "\"$BASE_PATH/" || true)
+          if [ -n "$remaining" ]; then
+            echo "$remaining" | head -5
+            echo "::error::Root-relative URLs survived the prefix pass"
+            exit 1
+          fi
+
+      - name: Upload the site
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: website/build
+
+  deploy:
+    name: Deploy
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

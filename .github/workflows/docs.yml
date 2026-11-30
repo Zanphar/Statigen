@@ -1,0 +1,33 @@
+name: Check shipped docs
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  bin-docs:
+    name: bin docs match root
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      # README.md, CHANGES.md and LICENSE.md are the single sources; build.sh and
+      # build.bat copy them into bin/, which is what ships. Catch a change that
+      # was made without rebuilding (or a hand edit to a bin copy).
+      - name: Compare the root documents with their bin copies
+        run: |
+          status=0
+          for doc in README.md CHANGES.md LICENSE.md; do
+            if cmp -s "$doc" "bin/$doc"; then
+              echo "ok: $doc"
+              continue
+            fi
+            echo "::error file=bin/$doc,line=1::$doc and bin/$doc differ. Run ./build.sh (or ./build.bat) to refresh the shipped copy."
+            diff -u "$doc" "bin/$doc" | head -40 || true
+            status=1
+          done
+          exit "$status"

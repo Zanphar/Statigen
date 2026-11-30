@@ -1,0 +1,6 @@
+{{! layout: base.html }}
+<h1>Tags</h1>
+<p class="lead">Every tag used across {{ site.page_count }} pages.</p>
+<ul class="tag-list">
+{{#tags}}<li><a href="{{ url }}">{{ name }} <span class="count">{{ count }}</span></a></li>{{/tags}}
+</ul>

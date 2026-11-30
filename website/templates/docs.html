@@ -1,0 +1,42 @@
+{{! layout: base.html }}
+<div class="wrap docs">
+  <aside class="docs-nav">
+    <p class="eyebrow">Documentation</p>
+    {{> partials/docs-search.html }}
+    <nav class="docs-nav-links" aria-label="Documentation">
+      {{> partials/docs-nav-links.html }}
+    </nav>
+    <details class="docs-nav-dropdown">
+      <summary>
+        <span class="docs-nav-dropdown-label">Documentation</span>
+        <span class="docs-nav-dropdown-current">{{ page.title }}</span>
+      </summary>
+      <nav aria-label="Documentation pages">
+        {{> partials/docs-nav-links.html }}
+      </nav>
+    </details>
+    <p class="docs-nav-note">Looking for the command line? See the
+      <a href="/#cli">quick reference</a>.</p>
+    <script src="/docs-nav.js" defer></script>
+  </aside>
+  <article class="docs-body prose">
+    <p class="eyebrow">Docs</p>
+    <h1>{{ page.title }}</h1>
+    {{#page.description}}<p class="lead">{{ page.description }}</p>{{/page.description}}
+    {{{ page.content }}}
+    <nav class="docs-pager" aria-label="Documentation pages">
+      {{#page.prev_url}}
+      <a class="pager-prev" href="{{ page.prev_url }}">
+        <span class="pager-dir">Previous</span>
+        <span class="pager-title">{{ page.prev_label }}</span>
+      </a>
+      {{/page.prev_url}}
+      {{#page.next_url}}
+      <a class="pager-next" href="{{ page.next_url }}">
+        <span class="pager-dir">Next</span>
+        <span class="pager-title">{{ page.next_label }}</span>
+      </a>
+      {{/page.next_url}}
+    </nav>
+  </article>
+</div>

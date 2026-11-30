@@ -1,0 +1,14 @@
+# Statigen example site
+title = "Statigen Journal"
+description = "Notes on fast static sites, C++ and writing on the web."
+base_url = "https://example.com"
+author = "Buffy"
+language = "en"
+date_format = "MMMM D, YYYY"
+
+[build]
+paginate = 2
+feed_count = 10
+minify = false
+highlight = true
+smart_typography = true

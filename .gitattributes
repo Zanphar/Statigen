@@ -1,0 +1,4 @@
+# Git runs the pre-commit hook through sh, including on Windows.
+.githooks/* text eol=lf
+tools/*.sh text eol=lf
+tests/gallery_responsive_test.sh text eol=lf

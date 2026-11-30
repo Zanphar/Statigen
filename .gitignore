@@ -1,0 +1,22 @@
+# Build artifacts
+/build/
+.build/
+/dist/
+# Distribution binaries (bin/ also holds the documentation)
+bin/statigen
+bin/statigen.exe
+bin/statigen-studio
+bin/statigen-studio.exe
+*.o
+*.obj
+*.pdb
+
+# Generated site output
+examples/*/build/
+examples/*/.cache/
+
+# Editor / OS noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

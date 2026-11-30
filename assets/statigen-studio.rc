@@ -1,0 +1,35 @@
+// Resources for bin/statigen-studio.exe, the graphical front end.
+// Same icon as the command line tool, with its own product identity.
+// Keep the version numbers in step with kVersion in src/common.hpp.
+#include "resource.h"
+
+IDI_STATIGEN ICON "statigen.ico"
+
+1 VERSIONINFO
+FILEVERSION 1,0,0,0
+PRODUCTVERSION 1,0,0,0
+FILEFLAGSMASK 0x3fL
+FILEFLAGS 0x0L
+FILEOS 0x40004L
+FILETYPE 0x1L
+FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "CompanyName", "Charles McDonald"
+            VALUE "FileDescription", "Statigen Studio - graphical front end for the Statigen static site generator"
+            VALUE "FileVersion", "1.0.0.0"
+            VALUE "InternalName", "statigen-studio"
+            VALUE "LegalCopyright", "Copyright (c) 2026 Charles McDonald. All rights reserved."
+            VALUE "OriginalFilename", "statigen-studio.exe"
+            VALUE "ProductName", "Statigen Studio"
+            VALUE "ProductVersion", "1.0.0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END

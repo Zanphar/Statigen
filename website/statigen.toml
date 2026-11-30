@@ -1,0 +1,20 @@
+title = "Statigen"
+description = "A complete static site generator in a single executable: Markdown, templates, themes, feeds and a live server, with no runtime dependencies."
+base_url = "https://zanphar.github.io/statigen"
+author = "Charles McDonald"
+language = "en"
+style = "corporate"
+pattern = "none"
+copyright = "Copyright &copy; 2026 Charles McDonald &middot; Released under the BSD 3-Clause licence"
+
+[build]
+content_dir = "content"
+output_dir = "build"
+templates_dir = "templates"
+static_dir = "static"
+pretty_urls = true
+minify = false
+paginate = 0
+sitemap = true
+feed = true
+robots = true

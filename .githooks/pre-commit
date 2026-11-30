@@ -1,0 +1,32 @@
+#!/usr/bin/env sh
+# README.md, CHANGES.md and LICENSE.md are the single sources; build.sh and
+# build.bat copy them into bin/, which is what ships. Catch drift before a
+# commit leaves the machine, matching the check in .github/workflows/docs.yml.
+set -eu
+
+root=$(git rev-parse --show-toplevel 2>/dev/null || pwd)
+cd "$root"
+
+status=0
+for doc in README.md CHANGES.md LICENSE.md; do
+    if [ ! -f "$doc" ]; then
+        echo "error: $doc is missing" >&2
+        status=1
+        continue
+    fi
+    if [ ! -f "bin/$doc" ]; then
+        echo "error: bin/$doc is missing. Run ./build.sh (or ./build.bat) to refresh the shipped copy." >&2
+        status=1
+        continue
+    fi
+    if cmp -s "$doc" "bin/$doc"; then
+        echo "ok: $doc"
+        continue
+    fi
+
+    echo "error: $doc and bin/$doc differ. Run ./build.sh (or ./build.bat) to refresh the shipped copy." >&2
+    diff -u "$doc" "bin/$doc" | head -40 || true
+    status=1
+done
+
+exit "$status"

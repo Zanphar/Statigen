@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en" data-style="corporate" data-pattern="none">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Templates · Statigen</title>
+    <meta name="description" content="The template language, the variables each page receives, and the filters available.">
+    <meta name="color-scheme" content="light dark">
+    <meta property="og:title" content="Templates · Statigen">
+    <meta property="og:description" content="The template language, the variables each page receives, and the filters available.">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#0b1220">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <script src="/palettes.js">
+    </script>
+    <script src="/palette-preview.js">
+    </script>
+    <script src="/pattern-preview.js" defer>
+    </script>
+    <script src="/docs-search.js" defer>
+    </script>
+    <script src="/header-search.js" defer>
+    </script>
+    <script src="/header-nav.js" defer>
+    </script>
+    <script src="/copy-command.js" defer>
+    </script>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="alternate" type="application/atom+xml" title="Statigen" href="/feed.xml">
+    <link rel="stylesheet" href="/theme.css">
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <div class="wrap top-inner">
+        <a class="brand" href="/" aria-label="Statigen home">
+        <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="26" height="26" role="img">
+          <rect width="32" height="32" rx="8" fill="currentColor"/>
+          <path d="M11.5 21.5c1.2 1 2.8 1.5 4.6 1.5 2.9 0 4.9-1.4 4.9-3.7 0-2-1.2-3-4.3-3.7-2.4-.5-3.3-1-3.3-2 0-1 .9-1.6 2.4-1.6 1.4 0 2.6.4 3.6 1.1l1.6-2.7c-1.3-.9-3-1.4-5.1-1.4-3 0-5 1.6-5 3.9 0 2.1 1.3 3.2 4.4 3.9 2.3.5 3.2.9 3.2 1.9 0 1.1-1 1.7-2.7 1.7-1.6 0-3.1-.5-4.3-1.4z" fill="#fff"/>
+        </svg>
+        </span>
+        <span>Statigen</span>
+        </a>
+        <nav class="nav" aria-label="Sections">
+          <a href="/#overview">Overview</a>
+          <a href="/#features">Features</a>
+          <a href="/docs/">Docs</a>
+          <a href="/#themes">Themes</a>
+          <a href="/#quickstart">Quick start</a>
+          <a href="/#requirements">Requirements</a>
+        </nav>
+        <button class="search-toggle" type="button" id="site-search-toggle"
+              aria-label="Search documentation" aria-controls="site-search"
+              aria-expanded="false">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none"
+             stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="6"></circle>
+          <path d="m16 16 4 4"></path>
+        </svg>
+        </button>
+        <a class="btn btn-primary btn-sm" href="/#download">Get Statigen</a>
+      </div>
+      <div class="site-search" id="site-search" hidden>
+        <div class="site-search-panel">
+          <label class="sr-only" for="site-search-input">Search documentation</label>
+          <input class="docs-search-input" id="site-search-input" type="search"
+               placeholder="Search docs" autocomplete="off" spellcheck="false">
+          <ul class="docs-search-results" id="site-search-results" hidden></ul>
+          <p class="docs-search-empty" id="site-search-empty" role="status" hidden></p>
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <div class="wrap docs">
+        <aside class="docs-nav">
+          <p class="eyebrow">Documentation</p>
+          <div class="docs-search">
+            <label class="docs-search-label" for="docs-search-input">Search docs</label>
+            <input class="docs-search-input" id="docs-search-input" type="search"
+         placeholder="Paper margin, filters, front matter…" autocomplete="off"
+         spellcheck="false">
+            <ul class="docs-search-results" id="docs-search-results" hidden></ul>
+            <p class="docs-search-empty" id="docs-search-empty" role="status" hidden></p>
+          </div>
+          <nav class="docs-nav-links" aria-label="Documentation">
+            <a href="/docs/">Overview</a>
+            <a href="/docs/configuration/">Configuration</a>
+            <a href="/docs/templates/">Templates</a>
+            <a href="/docs/themes/">Themes</a>
+          </nav>
+          <details class="docs-nav-dropdown">
+            <summary>
+              <span class="docs-nav-dropdown-label">Documentation</span>
+              <span class="docs-nav-dropdown-current">Templates</span>
+            </summary>
+            <nav aria-label="Documentation pages">
+              <a href="/docs/">Overview</a>
+              <a href="/docs/configuration/">Configuration</a>
+              <a href="/docs/templates/">Templates</a>
+              <a href="/docs/themes/">Themes</a>
+            </nav>
+          </details>
+          <p class="docs-nav-note">Looking for the command line? See the
+            <a href="/#cli">quick reference</a>.</p>
+          <script src="/docs-nav.js" defer>
+          </script>
+        </aside>
+        <article class="docs-body prose">
+          <p class="eyebrow">Docs</p>
+          <h1>Templates</h1>
+          <p class="lead">The template language, the variables each page receives, and the filters available.</p>
+          <p>Templates are HTML files in <code>templates/</code>. Statigen fills them with page data
+            using a small Mustache-style language: <code>{{ value }}</code> inserts escaped text,
+            <code>{{{ value }}}</code> inserts markup unchanged, <code>{{#list}}…{{/list}}</code> repeats a block,
+            <code>{{^list}}…{{/list}}</code> renders when the value is empty, and
+            <code>{{&gt; partials/head.html }}</code> includes another template.</p>
+          <pre>
+<code class="language-html">{{! layout: base.html }}
+
+&lt;<span class="g">article</span> <span class="a">class</span>=<span class="s">&quot;post&quot;</span>&gt;
+  &lt;<span class="g">h1</span>&gt;{{ page.title }}&lt;/<span class="g">h1</span>&gt;
+
+  {{#page.description}}
+  &lt;<span class="g">p</span> <span class="a">class</span>=<span class="s">&quot;lead&quot;</span>&gt;{{ page.description }}&lt;/<span class="g">p</span>&gt;
+  {{/page.description}}
+
+  {{#page.tags}}
+  &lt;<span class="g">a</span> <span class="a">class</span>=<span class="s">&quot;tag&quot;</span> <span class="a">href</span>=<span class="s">&quot;{{ url }}&quot;</span>&gt;{{ name }}&lt;/<span class="g">a</span>&gt;
+  {{/page.tags}}
+
+  {{{ page.content }}}
+&lt;/<span class="g">article</span>&gt;
+</code>
+          </pre>
+          <h2 id="layouts">Layouts</h2>
+          <p>The first line of a template can name a layout:
+            <code>{{! layout: base.html }}</code>. The rendered page is handed to that layout as
+            <code>content</code>, so a layout is an ordinary template with <code>{{ content }}</code> where the
+            page belongs. Layouts can themselves declare a layout, which makes chains such
+            as <code>post.html</code> → <code>base.html</code> → <code>shell.html</code> work without configuration.</p>
+          <pre>
+<code class="language-html"><span class="c">&lt;!-- templates/base.html --&gt;</span>
+&lt;!<span class="a">doctype</span> <span class="a">html</span>&gt;
+&lt;<span class="g">html</span> <span class="a">lang</span>=<span class="s">&quot;{{ site.language }}&quot;</span>&gt;
+  {{&gt; partials/head.html }}
+  &lt;<span class="g">body</span>&gt;
+    {{&gt; partials/header.html }}
+    &lt;<span class="g">main</span>&gt;{{ content }}&lt;/<span class="g">main</span>&gt;
+    {{&gt; partials/footer.html }}
+  &lt;/<span class="g">body</span>&gt;
+&lt;/<span class="g">html</span>&gt;
+</code>
+          </pre>
+          <h2 id="context">Context</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Binding</th>
+                  <th>Contents</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>site</code></td>
+                  <td><code>title</code>, <code>description</code>, <code>url</code>, <code>base_url</code>, <code>author</code>, <code>language</code>, <code>menu</code>, <code>tags</code>, <code>sections</code>, <code>page_count</code>, <code>build_day</code>, <code>copyright</code>, <code>generator</code>, <code>version</code>, plus extra config keys</td>
+                </tr>
+                <tr>
+                  <td><code>page</code></td>
+                  <td>All front matter, plus <code>url</code>, <code>permalink</code>, <code>slug</code>, <code>section</code>, <code>date</code>, <code>date_display</code>, <code>date_iso</code>, <code>excerpt</code>, <code>summary</code>, <code>tags</code>, <code>tag_names</code>, <code>words</code>, <code>reading_time</code>, <code>content</code>, <code>toc</code>, <code>headings</code>, <code>prev</code>, <code>next</code></td>
+                </tr>
+                <tr>
+                  <td><code>pages</code></td>
+                  <td>Every regular page, newest first</td>
+                </tr>
+                <tr>
+                  <td><code>posts</code></td>
+                  <td>Pages in the <code>posts_section</code> section</td>
+                </tr>
+                <tr>
+                  <td><code>section</code></td>
+                  <td><code>name</code>, <code>title</code>, <code>url</code>, <code>count</code>, <code>pages</code>, <code>description</code></td>
+                </tr>
+                <tr>
+                  <td><code>tags</code></td>
+                  <td><code>name</code>, <code>slug</code>, <code>url</code>, <code>count</code> for each tag</td>
+                </tr>
+                <tr>
+                  <td><code>paginator</code></td>
+                  <td><code>page_number</code>, <code>total_pages</code>, <code>total_items</code>, <code>per_page</code>, <code>prev_url</code>, <code>next_url</code>, <code>links</code></td>
+                </tr>
+                <tr>
+                  <td><code>tag</code></td>
+                  <td>The current tag on a tag page</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Listing entries (<code>pages</code>, <code>posts</code>, <code>section.pages</code>, <code>prev</code>, <code>next</code>) are page
+            summaries: everything in <code>page</code> except <code>content</code>, <code>toc</code> and <code>headings</code>.</p>
+          <h2 id="escaping">Escaping</h2>
+          <p>Values are HTML-escaped by default, which is what you want for titles and
+            descriptions. Use triple braces only for content you have already rendered or
+            that you trust:</p>
+          <pre>
+<code class="language-html">&lt;<span class="g">h1</span>&gt;{{ page.title }}&lt;/<span class="g">h1</span>&gt;   <span class="c">&lt;!-- &amp;lt; is escaped --&gt;</span>
+{{{ page.content }}}        <span class="c">&lt;!-- rendered Markdown, inserted raw --&gt;</span>
+</code>
+          </pre>
+          <h2 id="filters">Filters</h2>
+          <p>A filter follows a pipe and transforms the value; filters chain left to right.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Filter</th>
+                  <th>Example</th>
+                  <th>Result</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>upper</code>, <code>lower</code></td>
+                  <td><code>{{ title | upper }}</code></td>
+                  <td><code>HELLO</code></td>
+                </tr>
+                <tr>
+                  <td><code>capitalize</code>, <code>title</code></td>
+                  <td><code>{{ &quot;hello world&quot; | title }}</code></td>
+                  <td><code>Hello World</code></td>
+                </tr>
+                <tr>
+                  <td><code>trim</code>, <code>strip</code></td>
+                  <td><code>{{ text | trim }}</code></td>
+                  <td>Whitespace removed</td>
+                </tr>
+                <tr>
+                  <td><code>slug</code></td>
+                  <td><code>{{ &quot;Hello, World&quot; | slug }}</code></td>
+                  <td><code>hello-world</code></td>
+                </tr>
+                <tr>
+                  <td><code>escape</code>, <code>safe</code></td>
+                  <td><code>{{ html | escape }}</code></td>
+                  <td>Escaped or trusted</td>
+                </tr>
+                <tr>
+                  <td><code>length</code>, <code>words</code></td>
+                  <td><code>{{ page.content | words }}</code></td>
+                  <td>Word count</td>
+                </tr>
+                <tr>
+                  <td><code>first</code>, <code>last</code></td>
+                  <td><code>{{ tags | first }}</code></td>
+                  <td>One item</td>
+                </tr>
+                <tr>
+                  <td><code>join:&quot;, &quot;</code></td>
+                  <td><code>{{ tag_names | join:&quot;, &quot; }}</code></td>
+                  <td><code>cpp, notes</code></td>
+                </tr>
+                <tr>
+                  <td><code>truncate:160</code></td>
+                  <td><code>{{ excerpt | truncate:160 }}</code></td>
+                  <td>Trimmed text</td>
+                </tr>
+                <tr>
+                  <td><code>date:%Y-%m-%d</code></td>
+                  <td><code>{{ page.date | date:%Y-%m-%d }}</code></td>
+                  <td><code>2026-01-12</code></td>
+                </tr>
+                <tr>
+                  <td><code>number</code>, <code>plus:1</code></td>
+                  <td><code>{{ index | plus:1 }}</code></td>
+                  <td>Arithmetic</td>
+                </tr>
+                <tr>
+                  <td><code>reverse</code>, <code>replace:&quot;a,b&quot;</code></td>
+                  <td><code>{{ list | reverse }}</code></td>
+                  <td>Reordered</td>
+                </tr>
+                <tr>
+                  <td><code>default:&quot;…&quot;</code></td>
+                  <td><code>{{ page.author | default:&quot;Anonymous&quot; }}</code></td>
+                  <td>Fallback</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Filters are case-insensitive and an unknown name leaves the value untouched, so
+            a typo in a template produces output rather than an error.</p>
+          <h2 id="listing-pages">Listing pages</h2>
+          <p>At <code>/docs/</code> this site uses <code>templates/list.html</code> to show its child pages:</p>
+          <pre>
+<code class="language-html">&lt;<span class="g">div</span> <span class="a">class</span>=<span class="s">&quot;grid cards&quot;</span>&gt;
+  {{#pages}}
+  &lt;<span class="g">article</span> <span class="a">class</span>=<span class="s">&quot;card&quot;</span>&gt;
+    &lt;<span class="g">h2</span>&gt;&lt;<span class="g">a</span> <span class="a">href</span>=<span class="s">&quot;{{ url }}&quot;</span>&gt;{{ title }}&lt;/<span class="g">a</span>&gt;&lt;/<span class="g">h2</span>&gt;
+    {{#excerpt}}&lt;<span class="g">p</span>&gt;{{ excerpt }}&lt;/<span class="g">p</span>&gt;{{/excerpt}}
+  &lt;/<span class="g">article</span>&gt;
+  {{/pages}}
+&lt;/<span class="g">div</span>&gt;
+</code>
+          </pre>
+          <p>The same template renders section pages and tag pages, so <code>{{#tag}}</code> tells you
+            whether the listing is filtered.</p>
+          <aside class="docs-index-card">
+            <p class="eyebrow">Documentation</p>
+            <h2><a href="/docs/">Back to the docs overview</a></h2>
+            <p>Configuration, templates and themes, in reading order.</p>
+          </aside>
+          <nav class="docs-pager" aria-label="Documentation pages">
+            <a class="pager-prev" href="/docs/configuration/">
+            <span class="pager-dir">Previous</span>
+            <span class="pager-title">Configuration</span>
+            </a>
+            <a class="pager-next" href="/docs/themes/">
+            <span class="pager-dir">Next</span>
+            <span class="pager-title">Themes</span>
+            </a>
+          </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="bottom">
+      <div class="wrap bottom-inner">
+        <div class="bottom-brand">
+          <span class="brand-mark small" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="20" height="20" role="img">
+            <rect width="32" height="32" rx="8" fill="currentColor"/>
+            <path d="M11.5 21.5c1.2 1 2.8 1.5 4.6 1.5 2.9 0 4.9-1.4 4.9-3.7 0-2-1.2-3-4.3-3.7-2.4-.5-3.3-1-3.3-2 0-1 .9-1.6 2.4-1.6 1.4 0 2.6.4 3.6 1.1l1.6-2.7c-1.3-.9-3-1.4-5.1-1.4-3 0-5 1.6-5 3.9 0 2.1 1.3 3.2 4.4 3.9 2.3.5 3.2.9 3.2 1.9 0 1.1-1 1.7-2.7 1.7-1.6 0-3.1-.5-4.3-1.4z" fill="#fff"/>
+          </svg>
+          </span>
+          <p class="bottom-copy">Copyright &copy; 2026 Charles McDonald &middot; Released under the BSD 3-Clause licence</p>
+        </div>
+        <nav class="bottom-links" aria-label="Project links">
+          <a href="/docs/">Documentation</a>
+          <a href="https://github.com/Zanphar/statigen">GitHub</a>
+          <a href="https://github.com/Zanphar/statigen/blob/main/CHANGES.md">Changelog</a>
+          <a href="https://github.com/Zanphar/statigen/blob/main/LICENSE.md">Licence</a>
+          <a href="/#requirements">System requirements</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

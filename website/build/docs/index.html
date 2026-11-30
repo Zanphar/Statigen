@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en" data-style="corporate" data-pattern="none">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Documentation · Statigen</title>
+    <meta name="description" content="How to configure a site, write templates and pick a theme — everything between scaffolding and publishing.">
+    <meta name="color-scheme" content="light dark">
+    <meta property="og:title" content="Documentation · Statigen">
+    <meta property="og:description" content="How to configure a site, write templates and pick a theme — everything between scaffolding and publishing.">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#0b1220">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <script src="/palettes.js">
+    </script>
+    <script src="/palette-preview.js">
+    </script>
+    <script src="/pattern-preview.js" defer>
+    </script>
+    <script src="/docs-search.js" defer>
+    </script>
+    <script src="/header-search.js" defer>
+    </script>
+    <script src="/header-nav.js" defer>
+    </script>
+    <script src="/copy-command.js" defer>
+    </script>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="alternate" type="application/atom+xml" title="Statigen" href="/feed.xml">
+    <link rel="stylesheet" href="/theme.css">
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <div class="wrap top-inner">
+        <a class="brand" href="/" aria-label="Statigen home">
+        <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="26" height="26" role="img">
+          <rect width="32" height="32" rx="8" fill="currentColor"/>
+          <path d="M11.5 21.5c1.2 1 2.8 1.5 4.6 1.5 2.9 0 4.9-1.4 4.9-3.7 0-2-1.2-3-4.3-3.7-2.4-.5-3.3-1-3.3-2 0-1 .9-1.6 2.4-1.6 1.4 0 2.6.4 3.6 1.1l1.6-2.7c-1.3-.9-3-1.4-5.1-1.4-3 0-5 1.6-5 3.9 0 2.1 1.3 3.2 4.4 3.9 2.3.5 3.2.9 3.2 1.9 0 1.1-1 1.7-2.7 1.7-1.6 0-3.1-.5-4.3-1.4z" fill="#fff"/>
+        </svg>
+        </span>
+        <span>Statigen</span>
+        </a>
+        <nav class="nav" aria-label="Sections">
+          <a href="/#overview">Overview</a>
+          <a href="/#features">Features</a>
+          <a href="/docs/">Docs</a>
+          <a href="/#themes">Themes</a>
+          <a href="/#quickstart">Quick start</a>
+          <a href="/#requirements">Requirements</a>
+        </nav>
+        <button class="search-toggle" type="button" id="site-search-toggle"
+              aria-label="Search documentation" aria-controls="site-search"
+              aria-expanded="false">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none"
+             stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="6"></circle>
+          <path d="m16 16 4 4"></path>
+        </svg>
+        </button>
+        <a class="btn btn-primary btn-sm" href="/#download">Get Statigen</a>
+      </div>
+      <div class="site-search" id="site-search" hidden>
+        <div class="site-search-panel">
+          <label class="sr-only" for="site-search-input">Search documentation</label>
+          <input class="docs-search-input" id="site-search-input" type="search"
+               placeholder="Search docs" autocomplete="off" spellcheck="false">
+          <ul class="docs-search-results" id="site-search-results" hidden></ul>
+          <p class="docs-search-empty" id="site-search-empty" role="status" hidden></p>
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <section class="section">
+        <div class="wrap">
+          <p class="eyebrow">Documentation</p>
+          <h1>Documentation</h1>
+          <p class="section-lead">How to configure a site, write templates and pick a theme — everything between scaffolding and publishing.</p>
+          <div class="prose">
+            <p>Three pages cover the parts of Statigen you touch after <code>statigen init</code>:
+              the configuration file, the template language, and the theme system. Each one
+              matches the behaviour of the current release rather than a roadmap.</p>
+            <h2 id="the-documents-that-ship">The documents that ship</h2>
+            <p><code>README.md</code>, <code>CHANGES.md</code> and <code>LICENSE.md</code> in the project root are the only
+              copies edited by hand. Every build — <code>build.sh</code>, <code>build.bat</code> or CMake — copies
+              them into <code>bin/</code> beside the executables, so the shipped README, changelog and
+              licence always match the build they arrived with. Editing a <code>bin/</code> copy
+              directly is pointless: the next build overwrites it, and CI compares the two
+              and fails if they differ.</p>
+          </div>
+          <div class="docs-search">
+            <label class="docs-search-label" for="docs-search-input">Search docs</label>
+            <input class="docs-search-input" id="docs-search-input" type="search"
+         placeholder="Paper margin, filters, front matter…" autocomplete="off"
+         spellcheck="false">
+            <ul class="docs-search-results" id="docs-search-results" hidden></ul>
+            <p class="docs-search-empty" id="docs-search-empty" role="status" hidden></p>
+          </div>
+          <div class="grid cards">
+            <article class="card">
+              <h2><a href="/docs/configuration/">Configuration</a></h2>
+              <p>Every key in statigen.toml, what it changes, and which table it lives in.</p>
+            </article>
+            <article class="card">
+              <h2><a href="/docs/templates/">Templates</a></h2>
+              <p>The template language, the variables each page receives, and the filters available.</p>
+            </article>
+            <article class="card">
+              <h2><a href="/docs/themes/">Themes</a></h2>
+              <p>The twelve styles, eight patterns, the CSS custom properties they expose, and the paper controls.</p>
+            </article>
+          </div>
+          <nav class="docs-pager" aria-label="Documentation pages">
+            <a class="pager-next" href="/docs/configuration/">
+            <span class="pager-dir">Next</span>
+            <span class="pager-title">Configuration</span>
+            </a>
+          </nav>
+          <p class="note">The <a href="/#quickstart">quick start</a> has the three
+            commands that turn an empty folder into a finished site, and the
+            <a href="/#cli">command line reference</a> lists every flag.</p>
+        </div>
+      </section>
+    </main>
+    <footer class="bottom">
+      <div class="wrap bottom-inner">
+        <div class="bottom-brand">
+          <span class="brand-mark small" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="20" height="20" role="img">
+            <rect width="32" height="32" rx="8" fill="currentColor"/>
+            <path d="M11.5 21.5c1.2 1 2.8 1.5 4.6 1.5 2.9 0 4.9-1.4 4.9-3.7 0-2-1.2-3-4.3-3.7-2.4-.5-3.3-1-3.3-2 0-1 .9-1.6 2.4-1.6 1.4 0 2.6.4 3.6 1.1l1.6-2.7c-1.3-.9-3-1.4-5.1-1.4-3 0-5 1.6-5 3.9 0 2.1 1.3 3.2 4.4 3.9 2.3.5 3.2.9 3.2 1.9 0 1.1-1 1.7-2.7 1.7-1.6 0-3.1-.5-4.3-1.4z" fill="#fff"/>
+          </svg>
+          </span>
+          <p class="bottom-copy">Copyright &copy; 2026 Charles McDonald &middot; Released under the BSD 3-Clause licence</p>
+        </div>
+        <nav class="bottom-links" aria-label="Project links">
+          <a href="/docs/">Documentation</a>
+          <a href="https://github.com/Zanphar/statigen">GitHub</a>
+          <a href="https://github.com/Zanphar/statigen/blob/main/CHANGES.md">Changelog</a>
+          <a href="https://github.com/Zanphar/statigen/blob/main/LICENSE.md">Licence</a>
+          <a href="/#requirements">System requirements</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
